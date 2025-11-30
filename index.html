@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awaze - Login Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #loginPage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #loginPage.hidden {
+      display: none;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+    }
+
+    .login-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .company-logo {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      letter-spacing: 4px;
+    }
+
+    .login-body {
+      padding: 30px;
+    }
+
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .credentials-box {
+      background: #f0f9ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: #1e40af;
+      font-family: monospace;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #333;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #f9fafb;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+    }
+
+    #loginBtn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+      transition: all 0.3s;
+    }
+
+    #loginBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(102,126,234,0.4);
+    }
+
+    #loginBtn:active {
+      transform: translateY(0);
+    }
+
+    #dashboardPage {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      min-height: 100vh;
+      background: #f3f4f6;
+    }
+
+    #dashboardPage.active {
+      display: flex;
+    }
+
+    .dashboard-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dashboard-header-left {
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .dashboard-header-right {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    #logoutBtn {
+      background: rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      border-radius: 6px;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    #logoutBtn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .dashboard-body {
+      flex: 1;
+      padding: 40px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .welcome-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .welcome-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .updates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .update-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 5px solid #667eea;
+      transition: all 0.3s;
+    }
+
+    .update-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.12);
+    }
+
+    .update-card.success {
+      border-left-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .update-card.error {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .update-card.warning {
+      border-left-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="company-logo">AWAZE</div>
+    </div>
+    <div class="login-body">
+      <h2 class="login-title">Login Page</h2>
+      <p class="login-subtitle">Enter your credentials</p>
+      
+      <div class="credentials-box">
+        📋 Demo Credentials:<br>
+        UserID: Admin01<br>
+        Password: SecurePass@123<br><br>
+        UserID: Manager01<br>
+        Password: CompanyPass@456
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="userId">UserID</label>
+          <input type="text" id="userId" placeholder="Admin01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="SecurePass@123" required>
+        </div>
+
+        <button type="submit" id="loginBtn">Login</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div id="dashboardPage">
+  <div class="dashboard-header">
+    <div class="dashboard-header-left">AWAZE</div>
+    <div class="dashboard-header-right">
+      <span id="userName">User</span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="dashboard-body">
+    <div class="welcome-box">
+      <h1 class="welcome-title">Welcome, <span id="greetingName">User</span>! 👋</h1>
+    </div>
+
+    <div class="updates-grid" id="updatesContainer"></div>
+  </div>
+</div>
+
+<script>
+  const users = {
+    'Admin01': { password: 'SecurePass@123', name: 'Admin User' },
+    'Manager01': { password: 'CompanyPass@456', name: 'Manager User' }
+  };
+
+  const updates = {
+    'Admin01': [
+      { title: '✅ Delivery Completed', text: 'Order #12345 delivered successfully on time.', type: 'success', badge: 'Completed' },
+      { title: '❌ Delivery Failed', text: 'Order #67890 failed - incorrect address provided.', type: 'error', badge: 'Failed' },
+      { title: '⚠️ Delayed Shipment', text: 'Order #11111 delayed due to weather conditions.', type: 'warning', badge: 'Delayed' },
+      { title: '✅ Payment Received', text: 'Payment for Order #54321 confirmed in account.', type: 'success', badge: 'Paid' },
+      { title: '❌ System Error', text: 'Database connection issue - now resolved.', type: 'error', badge: 'Resolved' },
+      { title: '✅ New Feature Live', text: 'Real-time tracking now available for all orders.', type: 'success', badge: 'New' }
+    ],
+    'Manager01': [
+      { title: '✅ Team Member Added', text: 'Sarah joined team as Property Manager.', type: 'success', badge: 'Added' },
+      { title: '⚠️ Maintenance Alert', text: 'Server maintenance scheduled tomorrow 2-4 AM.', type: 'warning', badge: 'Alert' },
+      { title: '✅ Report Generated', text: 'Monthly report is ready for download.', type: 'success', badge: 'Ready' }
+    ]
+  };
+
+  function handleLogin(event) {
+    event.preventDefault();
+    
+    const userId = document.getElementById('userId').value;
+    const password = document.getElementById('password').value;
+    const errorMsg = document.getElementById('errorMsg');
+    
+    if (users[userId] && users[userId].password === password) {
+      // Login success
+      errorMsg.textContent = '';
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('dashboardPage').classList.add('active');
+      document.getElementById('greetingName').textContent = users[userId].name;
+      document.getElementById('userName').textContent = users[userId].name;
+      
+      // Load updates
+      const container = document.getElementById('updatesContainer');
+      container.innerHTML = '';
+      
+      updates[userId].forEach(update => {
+        const card = document.createElement('div');
+        card.className = `update-card ${update.type}`;
+        card.innerHTML = `
+          <h3 class="card-title">${update.title}</h3>
+          <p class="card-text">${update.text}</p>
+          <span class="badge badge-${update.type}">${update.badge}</span>
+        `;
+        container.appendChild(card);
+      });
+    } else {
+      // Login failed
+      errorMsg.textContent = '❌ Invalid UserID or Password!';
+    }
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    document.getElementById('loginPage').classList.remove('hidden');
+    document.getElementById('dashboardPage').classList.remove('active');
+    document.getElementById('loginForm').reset();
+  });
+</script>
+
+</body>
+</html>
